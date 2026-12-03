@@ -98,10 +98,10 @@ function matchBrands(text, compiledBrands, opts = {}) {
 }
 
 // 价格提取：返回第一个价格字符串
-const PRICE_RE = /(?:[$£€¥￥]\s?\d[\d,]*(?:\.\d{1,2})?|\d[\d.,]*\s?(?:€|zł|kr|元|円)|(?:A\$|C\$|AU\$|CA\$|US\$)\s?\d[\d,]*(?:\.\d{1,2})?)/i;
+const PRICE_RE = /(?:[$£€¥￥]\s?\d(?:[\d,]*\d)?(?:\.\d{1,2})?|\d[\d.,]*\s?(?:€|zł|kr|元|円)|(?:A\$|C\$|AU\$|CA\$|US\$)\s?\d(?:[\d,]*\d)?(?:\.\d{1,2})?)/i;
 // 多个金额时跳过「£30 Credit」「Save $50」「$20 off」「返现 50 元」这类非售价金额
 const NOT_PRICE_AFTER = /^\s*(?:off|credit|cashback|cash back|gift ?card|voucher|coupon|rabatt|bonus|reward|back|de descuento|de réduction|korting|taniej|返现|券|立减|优惠|补贴|红包)/i;
-const NOT_PRICE_BEFORE = /(?:save|saving|extra|up to|over|get|earn|bonus|省|减|返现?|送)\s*$/i;
+const NOT_PRICE_BEFORE = /(?:save|saving|extra|up to|over|get|earn|bonus|was|originally|regularly|usually|normally|instead of|省|减|返现?|送|原价|原价为|原本)\s*[:：]?\s*$/i;
 function extractPrice(text) {
   if (!text) return '';
   const g = new RegExp(PRICE_RE.source, 'gi');
@@ -109,7 +109,7 @@ function extractPrice(text) {
   while ((m = g.exec(text))) {
     const p = m[0].replace(/\s+/g, '');
     const after = text.slice(m.index + m[0].length, m.index + m[0].length + 14);
-    const before = text.slice(Math.max(0, m.index - 10), m.index);
+    const before = text.slice(Math.max(0, m.index - 16), m.index);
     if (!NOT_PRICE_AFTER.test(after) && !NOT_PRICE_BEFORE.test(before)) return p;
   }
   return ''; // 只有「省 $20」「$20 off」这类金额时不当作售价
