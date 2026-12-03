@@ -82,6 +82,8 @@ function extractPrices(lines, { max = 16, currencyHint = '' } = {}) {
     if (m[1] && m[2]) { amount = parseAmount(m[2]); currency = CUR[m[1]]; }
     else if (m[3] && m[4]) { amount = parseAmount(m[4]); currency = m[3]; }
     else { amount = parseAmount(m[5]); currency = UNIT_CUR[(m[6] || '').toLowerCase()] || UNIT_CUR[m[6]] || (/^[A-Z]{3}$/.test(m[6]) ? m[6] : ''); }
+    // 「$1.2k / year」：金额后紧跟 k 表示千，不能记成 1.2
+    if (Number.isFinite(amount) && /^\s?k\b/i.test(t.slice(m.index + m[0].length))) amount = Math.round(amount * 1000 * 100) / 100;
     const stated = (t.match(/\b(USD|EUR|GBP|CNY|JPY|CAD|AUD|SGD|HKD|TWD)\b/) || [])[1];
     if (m[1] === '$' || m[1] === '¥') currency = stated || currencyHint || currency;
     if (t.slice(0, m.index).trim().endsWith('-') || !Number.isFinite(amount) || amount < 0 || !currency) continue;

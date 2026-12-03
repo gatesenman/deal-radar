@@ -27,3 +27,15 @@ test('v2.23 新币种能换算成人民币，未知币种仍返回 null', () => 
   assert.strictEqual(v27.toCNY(10, 'NZD'), 42);
   assert.strictEqual(v27.toCNY(10, 'XXX'), null);
 });
+
+test('v2.23 价格页：「$1.2k / year」按千计，不记成 1.2', () => {
+  assert.strictEqual(v27.extractPrices(['Enterprise', '$1.2k / year'])[0].amount, 1200);
+  assert.strictEqual(v27.extractPrices(['Enterprise', '$5K / month'])[0].amount, 5000);
+  assert.strictEqual(v27.extractPrices(['Enterprise', '€2k per year'])[0].amount, 2000);
+});
+
+test('v2.23 价格页：k 只在紧跟金额时生效，其它词不受影响', () => {
+  assert.strictEqual(v27.extractPrices(['Pro', '$20 / month'])[0].amount, 20);
+  assert.strictEqual(v27.extractPrices(['Pro', '$20 / month kickstarter'])[0].amount, 20);
+  assert.strictEqual(v27.extractPrices(['Pro', '$20 kit / month'])[0].amount, 20);
+});
