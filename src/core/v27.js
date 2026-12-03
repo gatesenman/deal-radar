@@ -47,8 +47,8 @@ function adaptiveSkip(status, { now = Date.now(), base = 15, max = 360, id = '' 
 }
 
 // ———————————— 2. 价格抽取 ————————————
-const CUR = { '$': 'USD', 'US$': 'USD', '€': 'EUR', '£': 'GBP', '¥': 'CNY', '￥': 'CNY', 'HK$': 'HKD', 'NT$': 'TWD', 'S$': 'SGD', '₹': 'INR', 'A$': 'AUD', 'C$': 'CAD' };
-const PRICE_RE = /(US\$|HK\$|NT\$|S\$|A\$|C\$|[$€£¥￥₹])\s?(\d[\d.,]*)|(USD|EUR|GBP|CNY|JPY|CAD|AUD|SGD|HKD|TWD)\s*[$¥]?\s*(\d[\d.,]*)|(\d[\d.,]*)\s?(元|美元|美金|欧元|英镑|dollars?|euros?|pounds?|USD|EUR|GBP|CNY|RMB|JPY|CAD|AUD|SGD|HKD|TWD)(?![A-Za-z])/;
+const CUR = { '$': 'USD', 'US$': 'USD', '€': 'EUR', '£': 'GBP', '¥': 'CNY', '￥': 'CNY', 'HK$': 'HKD', 'NT$': 'TWD', 'S$': 'SGD', '₹': 'INR', 'A$': 'AUD', 'C$': 'CAD', 'AU$': 'AUD', 'CA$': 'CAD', 'NZ$': 'NZD', 'MX$': 'MXN', 'R$': 'BRL' };
+const PRICE_RE = /(?<![A-Za-z])(US\$|HK\$|NT\$|S\$|A\$|C\$|AU\$|CA\$|NZ\$|MX\$|R\$|[$€£¥￥₹])\s?(\d[\d.,]*)|(USD|EUR|GBP|CNY|JPY|CAD|AUD|SGD|HKD|TWD)\s*[$¥]?\s*(\d[\d.,]*)|(\d[\d.,]*)\s?(元|美元|美金|欧元|英镑|dollars?|euros?|pounds?|USD|EUR|GBP|CNY|RMB|JPY|CAD|AUD|SGD|HKD|TWD)(?![A-Za-z])/;
 const UNIT_CUR = { '元': 'CNY', 'RMB': 'CNY', 'CNY': 'CNY', '美元': 'USD', '美金': 'USD', 'USD': 'USD', '欧元': 'EUR', 'EUR': 'EUR', '英镑': 'GBP', 'GBP': 'GBP', 'dollar': 'USD', 'dollars': 'USD', 'euro': 'EUR', 'euros': 'EUR', 'pound': 'GBP', 'pounds': 'GBP' };
 const PERIOD_RE = [
   [/per\s*1m|\/\s*1m|1m tokens|百万\s*tokens|per million|\/\s*mtok|每百万/i, 'mtok'],
@@ -82,6 +82,8 @@ function extractPrices(lines, { max = 16, currencyHint = '' } = {}) {
     if (m[1] && m[2]) { amount = parseAmount(m[2]); currency = CUR[m[1]]; }
     else if (m[3] && m[4]) { amount = parseAmount(m[4]); currency = m[3]; }
     else { amount = parseAmount(m[5]); currency = UNIT_CUR[(m[6] || '').toLowerCase()] || UNIT_CUR[m[6]] || (/^[A-Z]{3}$/.test(m[6]) ? m[6] : ''); }
+    // 「$1.2k / year」：金额后紧跟 k 表示千，不能记成 1.2
+    if (Number.isFinite(amount) && /^\s?k\b/i.test(t.slice(m.index + m[0].length))) amount = Math.round(amount * 1000 * 100) / 100;
     const stated = (t.match(/\b(USD|EUR|GBP|CNY|JPY|CAD|AUD|SGD|HKD|TWD)\b/) || [])[1];
     if (m[1] === '$' || m[1] === '¥') currency = stated || currencyHint || currency;
     if (t.slice(0, m.index).trim().endsWith('-') || !Number.isFinite(amount) || amount < 0 || !currency) continue;
@@ -128,7 +130,7 @@ function updatePriceBook(book, sourceId, meta, list, now = Date.now()) {
   return changes;
 }
 // 汇率：fx = { base: 'CNY', rates: { USD: 7.1, ... }, date }
-const FX_FALLBACK = { USD: 7.1, EUR: 7.7, GBP: 9.0, HKD: 0.91, TWD: 0.22, SGD: 5.3, INR: 0.085, AUD: 4.6, CAD: 5.1, CNY: 1 };
+const FX_FALLBACK = { USD: 7.1, EUR: 7.7, GBP: 9.0, HKD: 0.91, TWD: 0.22, SGD: 5.3, INR: 0.085, AUD: 4.6, CAD: 5.1, NZD: 4.2, MXN: 0.39, BRL: 1.3, CNY: 1 };
 function toCNY(amount, currency, fx) {
   const r = (fx && fx.rates && fx.rates[currency]) || FX_FALLBACK[currency];
   return r ? Math.round(amount * r * 100) / 100 : null;
