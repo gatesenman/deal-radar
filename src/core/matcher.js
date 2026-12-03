@@ -117,7 +117,8 @@ function extractPrice(text) {
 
 function extractDiscount(text) {
   if (!text) return '';
-  let m = text.match(/(\d{1,2})\s?%\s?(?:off|rabatt|korting|de descuento|taniej)/i) || text.match(/(?:^|[\s(（])-\s?(\d{1,2})\s?%/);
+  // (?<![\d.]) 防止「100% off」只截到后两位变成「00% OFF」；允许 100%
+  let m = text.match(/(?<![\d.])(\d{1,3})\s?%\s?(?:off|rabatt|korting|de descuento|taniej)/i) || text.match(/(?:^|[\s(（])-\s?(\d{1,3})\s?%/);
   if (m) return m[1] + '% OFF';
   m = text.match(/(?:^|[^\d.])(\d(?:\.\d)?)\s?折(?!叠)/);
   if (m) return m[1] + '折';
