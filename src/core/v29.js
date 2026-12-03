@@ -10,7 +10,7 @@
  */
 const crypto = require('crypto');
 const { parse } = require('node-html-parser');
-const { PRICE_RE, PLAN_RE } = require('./v27');
+const { PRICE_RE, PLAN_RE, parseAmount } = require('./v27');
 
 const BOILER_SEL = 'nav,footer,aside,[role=navigation],[role=contentinfo],[role=dialog],[role=alertdialog],[aria-hidden=true],[aria-modal=true],dialog';
 const BOILER_ATTR = /(^|[\s_-])(cookie|cookies|consent|onetrust|gdpr|cc-banner|cookiebar|ot-sdk|truste|newsletter-signup|skip-link)([\s_-]|$)/i;
@@ -67,13 +67,23 @@ function cleanLines(lines) {
 
 function hashOf(lines) { return crypto.createHash('sha1').update([...new Set(lines)].sort().join('\n')).digest('hex').slice(0, 16); }
 
+/** 金额写法归一：$10 与 $10.00、$1,299 与 $1299 是同一个价格，不能因为页面改了格式就报“价格变化” */
+function canonicalPrice(raw) {
+  const s = String(raw).replace(/\s+/g, '');
+  const num = /\d[\d.,]*/.exec(s);
+  if (!num) return s;
+  const n = parseAmount(num[0]);
+  if (!Number.isFinite(n)) return s.replace(/,(?=\d{3}\b)/g, '');
+  return s.slice(0, num.index) + String(Math.round(n * 100) / 100) + s.slice(num.index + num[0].length);
+}
+
 /** 价格页指纹：金额（带币种）+ 套餐名 */
 function priceFacts(lines) {
   const prices = new Set(); const plans = new Set();
   const re = new RegExp(PRICE_RE.source, 'g');
   for (const l of lines || []) {
     if (l.length > 300) continue;
-    for (const m of l.matchAll(re)) prices.add(m[0].replace(/\s+/g, '').replace(/,(?=\d{3}\b)/g, ''));
+    for (const m of l.matchAll(re)) prices.add(canonicalPrice(m[0]));
     const t = l.trim(); if (t.length <= 28 && t.split(/\s+/).length <= 3 && PLAN_RE.test(t)) plans.add(t.toLowerCase());
   }
   return { prices, plans };

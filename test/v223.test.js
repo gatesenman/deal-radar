@@ -39,3 +39,19 @@ test('v2.23 价格页：k 只在紧跟金额时生效，其它词不受影响', 
   assert.strictEqual(v27.extractPrices(['Pro', '$20 / month kickstarter'])[0].amount, 20);
   assert.strictEqual(v27.extractPrices(['Pro', '$20 kit / month'])[0].amount, 20);
 });
+
+const v29 = require('../src/core/v29');
+test('v2.23 价格页指纹：$10 与 $10.00、$1,299 与 $1299 视为同一价格，不触发假变价', () => {
+  const j = (a, b) => v29.judgeChange(a, b, { sub: 'pricing' });
+  assert.strictEqual(j(['Pro', '$10 / month'], ['Pro', '$10.00 / month']).alert, false);
+  assert.strictEqual(j(['Team', '$1,299 / year'], ['Team', '$1299 / year']).alert, false);
+  assert.strictEqual(j(['Plus', '€9,90 / month'], ['Plus', '€9.90 / month']).alert, false);
+});
+
+test('v2.23 价格页指纹：真实变价仍然报警，并带上规范后的金额', () => {
+  const r = v29.judgeChange(['Pro', '$10.00 / month'], ['Pro', '$12 / month'], { sub: 'pricing' });
+  assert.strictEqual(r.alert, true);
+  assert.strictEqual(r.reason, 'price');
+  assert.deepStrictEqual(r.priceDiff.added, ['$12']);
+  assert.deepStrictEqual(r.priceDiff.removed, ['$10']);
+});
