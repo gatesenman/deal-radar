@@ -4,6 +4,25 @@
 
 A Windows desktop app that **monitors offers from AI and software vendors in real time** — ChatGPT, Claude, Gemini, Cursor, DeepSeek and more: free trials, student offers, API credits, price cuts, new-user deals, limited-time promotions, startup programs, and changes on official pricing pages. Every vendor has its own official channels (blog, pricing page, changelog, status page, YouTube, GitHub releases, community forums), plus mainstream aggregators (Google/Bing News, Hacker News, Reddit, and regional tech media). New offers can trigger a desktop notification or a push to your phone. Physical-product deals (Apple, Nike, …) are optional and off by default. AI vendors are on by default.
 
+
+## Screenshots
+
+![Welcome](screenshots/final2-16-00-welcome.png)
+
+*Welcome*
+
+![Deal cards, dark theme](screenshots/final3-01-deals-cards-dark.png)
+
+*Deal cards, dark theme*
+
+![Vendors and brands](screenshots/final3-05-brands.png)
+
+*Vendors and brands*
+
+![Settings](screenshots/final3-09-settings.png)
+
+*Settings*
+
 ## 1. Install / run
 
 The current version is **2.21.1**. Download the installer and source zip from [GitHub Releases · v2.21.1](https://github.com/gatesenman/deal-radar/releases/tag/v2.21.1):
