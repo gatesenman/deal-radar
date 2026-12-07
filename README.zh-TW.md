@@ -6,7 +6,7 @@
 
 **最新發行版:** [v2.22.0](https://github.com/gatesenman/deal-radar/releases/tag/v2.22.0)
 
-**2.22.0** · 實時監控 ChatGPT、Claude、Gemini、Cursor、DeepSeek 等 AI / 軟體廠商優惠的 Windows 桌面應用，也可選監控實物品牌折扣。
+**2.22.0** · 即時監控 ChatGPT、Claude、Gemini、Cursor、DeepSeek 等 AI / 軟體廠商優惠的 Windows 桌面應用，也可選監控實物品牌折扣。
 
 中文 · [English](README.en.md)
 
@@ -22,7 +22,7 @@ See SHA256SUMS.txt on the v2.22.0 Release for installer and source checksums.
 （源碼包 SHA256 見 Release 附件 `.sha256`）
 ```
 
-應用沒有數字籤名。Windows SmartScreen 可能提示「已保護你的電腦」，點「更多資訊 → 仍要運行」即可。從舊版本升級會保留本機優惠資料和設置。
+應用沒有數字籤名。Windows SmartScreen 可能提示「已保護你的電腦」，點「更多資訊 → 仍要運行」即可。從舊版本升級會保留本機優惠資料和設定。
 
 也可以從源碼運行，或自行執行 `npm run dist:win` 打包。
 
@@ -34,7 +34,7 @@ See SHA256SUMS.txt on the v2.22.0 Release for installer and source checksums.
 
 *廠商與品牌 / Vendors and brands*
 
-*設置 / Settings*
+*設定 / Settings*
 
 逐源實測與限制：[source-audit/README.md](source-audit/README.md)。源啓用不等於可訪問；官方資訊無優惠不代表失敗，驗證頁/空解析不計爲正常。未承諾 99% 覆蓋率。
 
@@ -52,18 +52,18 @@ See SHA256SUMS.txt on the v2.22.0 Release for installer and source checksums.
 
 *廠商與品牌*
 
-![設置](screenshots/final3-09-settings.png)
+![設定](screenshots/final3-09-settings.png)
 
-*設置*
+*設定*
 
 ## 功能特色
 
 - **複查更準**：落地頁軟 404 與更多「已結束」用語；截止日期支持數字日期和「還有 N 天」；價格識別 USD 20 / month 等寫法。
 - **網址識別協議**：添加渠道時貼上官方網址即可自動選好 RSS、GitHub、價格頁等協議；點「識別」仍可發現頁面上的官方訂閱源。
 - **多渠道採集**：每個廠商走官方部落格、價格頁、更新日誌、狀態頁、YouTube、GitHub Releases、社區論壇等，再加上新聞 / Hacker News / Reddit 等聚合源。只使用主流官方或地區媒體渠道，不加小衆源。
-- **預設證件**：AI 廠商預設開啓，其它軟體和實物品牌預設關閉，可在歡迎頁或設置裏改。
+- **預設證件**：AI 廠商預設開啓，其它軟體和實物品牌預設關閉，可在歡迎頁或設定裏改。
 - **識別與提醒**：自動識別試用、折扣、贈送額度、學生與創業計劃、限時活動、價格頁變動；發現新優惠時桌面通知，也可推到手機。
-- **中英介面**：簡體中文 / English，首次按系統語言，設置裏可隨時切換；廠商使用真實品牌 logo。
+- **中英介面**：簡體中文 / English，首次按系統語言，設定裏可隨時切換；廠商使用真實品牌 logo。
 - **還能不能領**：優惠狀態分爲進行中 / 即將截止 / 已過期 / 未知；可複查落地頁；列表可隱藏已過期。
 - **適用於我**：個人畫像（地區、學生、新/老使用者、支付方式）+「只看適用於我」篩選，重啓後保留。
 - **廠商速查與領取指南**：按中文名或別名查詢某家當前優惠和官方價格；詳情提供領取步驟、官方連結和優惠碼複製。
@@ -72,7 +72,7 @@ See SHA256SUMS.txt on the v2.22.0 Release for installer and source checksums.
 - **去重與可信度**：MinHash 近重複合併、多源佐證、來源可靠度；同一站點轉帖不算獨立來源。
 - **省流量輪詢**：ETag / Last-Modified 快取（重啓後仍有效）、自適應間隔與抖動，避免同一輪打滿請求。
 - **推送渠道**：企業微信、飛書、釘釘、Telegram、Server醬、ntfy、通用 Webhook。密鑰只存在本機。支持每日 / 每周摘要、保存的視圖提醒、試用到期提醒。
-- **其它**：上手預設（學生 / 開發者 / 國內使用者等）、分享卡片（Markdown / 圖片）、篩選與搜索、卡片/表格視圖、收藏與 CSV 匯出、自定義廠商和渠道。
+- **其它**：上手預設（學生 / 開發者 / 國內使用者等）、分享卡片（Markdown / 圖片）、篩選與搜尋、卡片/表格視圖、收藏與 CSV 匯出、自定義廠商和渠道。
 
 ## 執行環境
 
