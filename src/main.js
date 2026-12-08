@@ -1401,3 +1401,23 @@ app.whenReady().then(async () => {
 });
 app.on('before-quit', () => { quitting = true; if (store) { store.saveDealsNow(); store.saveConfig(); } });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin' && (quitting || !tray)) app.quit(); });
+
+/* gatesenman: version-check + online-update + copyright */
+try {
+  const __gsu = require("./gatesenmanUpdateBridge.cjs");
+  const __electron = require('electron');
+  const __pkg = require("../package.json");
+  __gsu.registerGatesenmanUpdates({
+    app: __electron.app,
+    Menu: __electron.Menu,
+    dialog: __electron.dialog,
+    shell: __electron.shell,
+    ipcMain: __electron.ipcMain,
+    owner: 'gatesenman',
+    repo: "deal-radar",
+    productName: __pkg.productName || __pkg.name || "deal-radar",
+  });
+} catch (e) {
+  console.warn('[gatesenman-update] bridge failed', e);
+}
+
