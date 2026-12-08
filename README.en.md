@@ -4,7 +4,6 @@
 
 A Windows desktop app that **monitors offers from AI and software vendors in real time** — ChatGPT, Claude, Gemini, Cursor, DeepSeek and more: free trials, student offers, API credits, price cuts, new-user deals, limited-time promotions, startup programs, and changes on official pricing pages. Every vendor has its own official channels (blog, pricing page, changelog, status page, YouTube, GitHub releases, community forums), plus mainstream aggregators (Google/Bing News, Hacker News, Reddit, and regional tech media). New offers can trigger a desktop notification or a push to your phone. Physical-product deals (Apple, Nike, …) are optional and off by default. AI vendors are on by default.
 
-
 ## Screenshots
 
 ![Welcome](screenshots/final2-16-00-welcome.png)
@@ -115,8 +114,3 @@ Push sends no longer blindly retry ambiguous POST outcomes. The installer is uns
 ```bash
 curl -s https://api.github.com/repos/gatesenman/deal-radar/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-
